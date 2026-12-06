@@ -39,7 +39,7 @@ namespace QuanLyThuVien.GUI
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Arial", 13F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.DarkBlue;
-            this.lblTitle.Location = new System.Drawing.Point(192, 48);
+            this.lblTitle.Location = new System.Drawing.Point(183, 45);
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(365, 30);
             this.lblTitle.TabIndex = 0;
@@ -49,7 +49,7 @@ namespace QuanLyThuVien.GUI
             // lblUsername
             // 
             this.lblUsername.AutoSize = true;
-            this.lblUsername.Location = new System.Drawing.Point(137, 110);
+            this.lblUsername.Location = new System.Drawing.Point(119, 110);
             this.lblUsername.Name = "lblUsername";
             this.lblUsername.Size = new System.Drawing.Size(120, 20);
             this.lblUsername.TabIndex = 1;
@@ -57,7 +57,7 @@ namespace QuanLyThuVien.GUI
             // 
             // txtUsername
             // 
-            this.txtUsername.Location = new System.Drawing.Point(291, 110);
+            this.txtUsername.Location = new System.Drawing.Point(277, 110);
             this.txtUsername.Name = "txtUsername";
             this.txtUsername.Size = new System.Drawing.Size(195, 26);
             this.txtUsername.TabIndex = 2;
@@ -65,7 +65,7 @@ namespace QuanLyThuVien.GUI
             // lblPassword
             // 
             this.lblPassword.AutoSize = true;
-            this.lblPassword.Location = new System.Drawing.Point(137, 156);
+            this.lblPassword.Location = new System.Drawing.Point(119, 156);
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.Size = new System.Drawing.Size(79, 20);
             this.lblPassword.TabIndex = 3;
@@ -73,7 +73,7 @@ namespace QuanLyThuVien.GUI
             // 
             // txtPassword
             // 
-            this.txtPassword.Location = new System.Drawing.Point(291, 156);
+            this.txtPassword.Location = new System.Drawing.Point(277, 156);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.PasswordChar = '*';
             this.txtPassword.Size = new System.Drawing.Size(195, 26);
@@ -93,7 +93,7 @@ namespace QuanLyThuVien.GUI
             // 
             // frmLogin
             // 
-            this.ClientSize = new System.Drawing.Size(596, 291);
+            this.ClientSize = new System.Drawing.Size(590, 290);
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.lblUsername);
             this.Controls.Add(this.txtUsername);
