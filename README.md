@@ -25,9 +25,9 @@ Báo cáo kết thúc môn **Lập trình .NET** — Ứng dụng desktop C# Win
 
 | STT | Họ và tên | Mã sinh viên | Phụ trách |
 |---|---|---|---|
-| 1 | Trần Đình Duy *(Nhóm trưởng)* | 24810320299 | Hệ thống & Kho sách (Màn hình 1, 2, 3) |
+| 1 | Trần Đình Duy | 24810320299 | Hệ thống & Kho sách (Màn hình 1, 2, 3) |
 | 2 | Nguyễn Hữu Trường | 24810320290 | Độc giả & Mượn – Trả sách (Màn hình 4, 5, 6) |
-| 3 | Nguyễn Văn An | *[Điền MSV]* | Nhân sự, Vi phạm & Báo cáo (Màn hình 7, 8, 9) |
+| 3 | Nguyễn Văn An | 24810320020 | Nhân sự, Vi phạm & Báo cáo (Màn hình 7, 8, 9) |
 
 ## 3. Phân công công việc
 
