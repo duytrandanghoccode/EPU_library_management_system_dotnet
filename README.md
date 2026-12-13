@@ -36,21 +36,23 @@ Báo cáo kết thúc môn **Lập trình .NET** — Ứng dụng desktop C# Win
 - **Màn hình 1 – Đăng nhập & phân quyền:** bảng `TaiKhoan`, xác thực tài khoản đăng nhập, lưu phiên làm việc và điều hướng màn hình chính.
 - **Màn hình 2 – Quản lý Thể loại & Nhà xuất bản:** bảng `TheLoai`, `NhaXuatBan`, thêm / sửa / xóa danh mục cơ sở.
 - **Màn hình 3 – Quản lý Sách:** bảng `Sach`, load dữ liệu Thể loại/NXB lên `ComboBox`, thêm / sửa / xóa, tìm kiếm và quản lý số lượng tồn kho (`SoLuong`).
-- **Việc chung:** khởi tạo Solution, cấu trúc thư mục 3 lớp và form điều hướng chính.
+- **Việc chung:** khởi tạo Solution, cấu trúc thư mục 3 lớp và luồng điều hướng mở đầu.
+- **Đầu ra:** `frmLogin`, `frmDanhMuc`, `frmSach` (3 Form độc lập cho Màn hình 1, 2, 3).
 
 ### Nguyễn Hữu Trường — Độc giả & Mượn – Trả sách
 
 - **Màn hình 4 – Quản lý Độc giả:** bảng `DocGia`, thêm / sửa / xóa độc giả, tự động đồng bộ trạng thái thẻ (`Hoạt động` / `Hết hạn`) theo ngày hiện tại và hỗ trợ gia hạn thẻ nhanh (+1 năm).
-- **Màn hình 5 – Lập Phiếu Mượn:** bảng `PhieuMuon`, `ChiTietPhieuMuon`; chọn nhiều sách vào giỏ mượn, kiểm tra điều kiện thẻ còn hạn và tồn kho, lưu phiếu kèm trừ `SoLuong` trong bảng `Sach` bằng `MySqlTransaction` (tự động `Rollback` nếu thẻ hết hạn hoặc kho không đủ sách).
+- **Màn hình 5 – Lập Phiếu Mượn:** bảng `PhieuMuon`, `ChiTietPhieuMuon`; chọn nhiều sách vào giỏ mượn, kiểm tra điều kiện thẻ còn hạn và tồn kho (hỗ trợ sửa/xóa trực tiếp số lượng trên giỏ), lưu phiếu kèm trừ `SoLuong` trong bảng `Sach` bằng `MySqlTransaction` (tự động `Rollback` nếu thẻ hết hạn hoặc kho không đủ sách).
 - **Màn hình 6 – Quản lý Trả Sách:** hiển thị danh sách phiếu đang mượn và chi tiết từng cuốn sách trong phiếu; tự động tính số ngày đã mượn, cảnh báo đỏ nếu quá hạn trả, ghi nhận tình trạng sách khi trả (`Bình thường`, `Hư hỏng nhẹ`, `Mất sách`) và cộng lại số lượng vào kho trong transaction.
 - **Việc chung:** hoàn thiện script CSDL dùng chung (`Database/QuanLyThuVienDB.sql`) và tài liệu dự án (`README.md`).
 - **Đầu ra:** `frmMuonTraSach` (giao diện 3 Tab tích hợp Màn hình 4, 5, 6).
 
 ### Nguyễn Văn An — Nhân sự, Vi phạm & Báo cáo
 
-- **Màn hình 7 – Quản lý Nhân viên:** thêm / sửa / xóa tài khoản thủ thư, phân quyền đăng nhập.
-- **Màn hình 8 – Xử lý Vi phạm:** kế thừa dữ liệu phiếu trả quá hạn/hư hỏng từ Màn hình 6 để lập phiếu phạt và theo dõi nộp phạt.
-- **Màn hình 9 – Báo cáo Thống kê:** truy vấn tổng hợp (`JOIN` / `COUNT` / `SUM`) thống kê sách mượn nhiều nhất, tình hình mượn trả và hiển thị biểu đồ / bảng dữ liệu.
+- **Màn hình 7 – Quản lý Nhân viên:** bảng `NhanVien`, thêm / sửa / xóa tài khoản thủ thư, phân quyền đăng nhập (tự động đồng bộ sang bảng `TaiKhoan` qua Trigger).
+- **Màn hình 8 – Xử lý Vi phạm:** bảng `ViPham`, kế thừa dữ liệu phiếu trả quá hạn/hư hỏng từ Màn hình 6 để lập phiếu phạt và theo dõi nộp phạt.
+- **Màn hình 9 – Báo cáo Thống kê:** truy vấn tổng hợp (`JOIN` / `COUNT` / `SUM`) thống kê sách mượn nhiều nhất, tình hình mượn trả và hiển thị bảng dữ liệu thống kê.
+- **Đầu ra:** `frmQuanLyNhanVien`, `frmXuLyViPham`, `frmBaoCaoThongKe` (3 Form độc lập cho Màn hình 7, 8, 9).
 
 ## 4. Các file từng người đã làm
 
@@ -75,7 +77,7 @@ Báo cáo kết thúc môn **Lập trình .NET** — Ứng dụng desktop C# Win
 | BUS | `BUS/MuonTraBUS.cs` | Trung gian kiểm tra nghiệp vụ và điều phối dữ liệu giữa `frmMuonTraSach` và `MuonTraDAL` |
 | GUI | `GUI/frmMuonTraSach.cs`, `GUI/frmMuonTraSach.Designer.cs`, `GUI/frmMuonTraSach.resx` | Giao diện 3 Tab (`TabControl`): Quản lý Độc giả, Lập Phiếu Mượn (giỏ sách + lịch sử phiếu) và Quản lý Trả Sách (tính ngày mượn + cảnh báo quá hạn) |
 | CSDL | `Database/QuanLyThuVienDB.sql` *(ở thư mục gốc)* | Toàn bộ script khởi tạo CSDL `QuanLyThuVien` (9 bảng + 3 Trigger đồng bộ + dữ liệu mẫu kiểm thử) |
-| Chung | `README.md` *(ở thư mục gốc)* | Tài liệu hướng dẫn dự án |
+| Chung | `README.md`, `images/` *(ở thư mục gốc)* | Tài liệu hướng dẫn dự án và bộ ảnh minh họa kết quả các màn hình chức năng |
 
 ### Nguyễn Văn An
 
@@ -85,12 +87,19 @@ Báo cáo kết thúc môn **Lập trình .NET** — Ứng dụng desktop C# Win
 | DAL | `DAL/NhanVienDAL.cs`, `DAL/ViPhamDAL.cs`, `DAL/ThongKeDAL.cs` | Truy vấn CRUD bảng `NhanVien`, `ViPham`; tính toán số ngày quá hạn và truy vấn tổng hợp (`JOIN` / `SUM` / `GROUP BY`) phục vụ thống kê |
 | BUS | `BUS/NhanVienBUS.cs`, `BUS/ViPhamBUS.cs`, `BUS/ThongKeBUS.cs` | Kiểm tra dữ liệu đầu vào, áp dụng định mức tính tiền phạt quá hạn và điều phối nghiệp vụ lên tầng giao diện |
 | GUI | `GUI/frmQuanLyNhanVien.cs`, `GUI/frmXuLyViPham.cs`, `GUI/frmBaoCaoThongKe.cs` *(kèm `.Designer.cs`, `.resx`)* | Giao diện Màn hình 7 (Quản lý Nhân viên), Màn hình 8 (Xử lý Vi phạm & Thu phạt) và Màn hình 9 (Báo cáo Thống kê tổng hợp) |
+
 ## 5. Cấu trúc thư mục dự án
 
 ```text
 EPU_library_management_system_dotnet/
 ├── Database/
 │   └── QuanLyThuVienDB.sql
+├── images/
+│   ├── 01_main_screen.png
+│   ├── 02_crud_screen.png
+│   ├── 03_transaction_screen.png
+│   ├── 04_report_screen.png
+│   └── 05_error_handling.png
 ├── QuanLyThuVien/
 │   ├── BUS/
 │   ├── DAL/
@@ -102,17 +111,19 @@ EPU_library_management_system_dotnet/
 │   ├── Program.cs
 │   └── QuanLyThuVien.csproj
 ├── .gitignore
+├── QuanLyThuVien.sln
 ├── QuanLyThuVien.slnx
 └── README.md
 ```
 
 | Thư mục | Vai trò |
 |---|---|
-| `DTO/` | Lớp đối tượng truyền dữ liệu thuần (`DocGiaDTO`, `ChiTietMuonDTO`...) |
-| `DAL/` | Truy cập MySQL: mở kết nối, chạy SQL có tham số, transaction |
-| `BUS/` | Kiểm tra dữ liệu, xử lý nghiệp vụ rồi gọi xuống DAL |
-| `GUI/` | Các form WinForms thiết kế bằng Toolbox |
-| `Database/` | Script tạo bảng và dữ liệu mẫu dùng chung cho cả nhóm |
+| `DTO/` | Lớp đối tượng truyền dữ liệu thuần (`DocGiaDTO`, `ChiTietMuonDTO`, `NhanVienDTO`, `ViPhamDTO`, `ThongKeDTO`) |
+| `DAL/` | Truy cập MySQL: mở kết nối, chạy SQL có tham số (`MySqlParameter`), transaction (`MySqlTransaction`) |
+| `BUS/` | Kiểm tra dữ liệu đầu vào, xử lý nghiệp vụ và điều phối dữ liệu từ DAL lên GUI |
+| `GUI/` | Các Form giao diện WinForms (`frmLogin`, `frmDanhMuc`, `frmSach`, `frmMuonTraSach`, `frmQuanLyNhanVien`, `frmXuLyViPham`, `frmBaoCaoThongKe`) |
+| `Database/` | Script SQL khởi tạo 9 bảng, 3 Trigger đồng bộ tài khoản và dữ liệu mẫu dùng chung (`QuanLyThuVienDB.sql`) |
+| `images/` | Lưu trữ 5 ảnh chụp màn hình ứng dụng chạy thực tế phục vụ minh họa trong `README.md` |
 
 Mỗi thành viên phát triển trên một nhánh Git riêng (feature/...), viết code trong các file thuộc phân hệ của mình để tránh xung đột khi gộp vào nhánh main.
 
@@ -140,7 +151,22 @@ Mỗi thành viên phát triển trên một nhánh Git riêng (feature/...), vi
 | Phiếu mượn mẫu | `PM01` (đúng hạn), `PM02` (quá hạn) | Dùng để test chức năng trả sách, cộng kho và cảnh báo quá hạn |
 | Biên bản vi phạm mẫu | `VP01` (Quá hạn — Chưa thanh toán), `VP02` (Hư hỏng — Đã thanh toán) | Dùng để test thu phạt ở Màn hình 8 và tổng hợp tiền phạt ở Màn hình 9 |
 
+## 8. Hình ảnh kết quả các màn hình chức năng
 
+1. **Màn hình Chính / Tổng quan hệ thống:**
+![Màn hình chính](images/01_main_screen.png)
+
+2. **Màn hình Quản lý Danh mục (CRUD - Thêm/Sửa/Xóa):**
+![Màn hình CRUD](images/02_crud_screen.png)
+
+3. **Màn hình Thực thi Nghiệp vụ chính (Lập Phiếu Mượn & Quản lý Mượn – Trả):**
+![Màn hình Nghiệp vụ](images/03_transaction_screen.png)
+
+4. **Màn hình Báo cáo - Thống kê:**
+![Màn hình Thống kê](images/04_report_screen.png)
+
+5. **Minh họa An toàn Dữ liệu (Phòng chống SQL Injection / Báo lỗi Transaction Rollback):**
+![Minh họa Xử lý lỗi](images/05_error_handling.png)
 
 
 
