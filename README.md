@@ -63,7 +63,7 @@ Báo cáo kết thúc môn **Lập trình .NET** — Ứng dụng desktop C# Win
 | DAL | `DAL/TaiKhoanDAL.cs` | Truy vấn xác thực đăng nhập tài khoản từ bảng `TaiKhoan` |
 | DAL | `DAL/TheLoaiDAL.cs` | Thêm / sửa / xóa / lấy danh sách thể loại sách |
 | DAL | `DAL/SachDAL.cs` | Truy vấn quản lý thông tin đầu sách và số lượng tồn |
-| GUI | Form Đăng nhập & Quản lý Sách | Giao diện đăng nhập hệ thống và quản lý danh mục sách |
+| GUI | `GUI/frmLogin.cs`, `GUI/frmDanhMuc.cs`, `GUI/frmSach.cs` | Giao diện đăng nhập hệ thống, quản lý thể loại/NXB và quản lý danh mục sách |
 | Chung | `QuanLyThuVien.slnx`, `QuanLyThuVien.csproj`, `App.config`, `Program.cs`, `.gitignore` | Khởi tạo solution, project và cấu hình gói NuGet |
 
 ### Nguyễn Hữu Trường
@@ -73,14 +73,18 @@ Báo cáo kết thúc môn **Lập trình .NET** — Ứng dụng desktop C# Win
 | DTO | `DTO/MuonTraDTO.cs` | Chứa `DocGiaDTO` (hồ sơ độc giả, hạn thẻ) và `ChiTietMuonDTO` (thông tin sách trong giỏ mượn) |
 | DAL | `DAL/MuonTraDAL.cs` | Xử lý CRUD bảng `DocGia`; tự động cập nhật trạng thái thẻ; thực thi `LapPhieuMuon` và `XacNhanTraSach` an toàn qua `MySqlTransaction` |
 | BUS | `BUS/MuonTraBUS.cs` | Trung gian kiểm tra nghiệp vụ và điều phối dữ liệu giữa `frmMuonTraSach` và `MuonTraDAL` |
-| GUI | `GUI/frmMuonTraSach.cs`, `frmMuonTraSach.Designer.cs`, `frmMuonTraSach.resx` | Giao diện 3 Tab (`TabControl`): Quản lý Độc giả, Lập Phiếu Mượn (giỏ sách + lịch sử phiếu) và Quản lý Trả Sách (tính ngày mượn + cảnh báo quá hạn) |
-| CSDL | `Database/QuanLyThuVienDB.sql` *(ở thư mục gốc)* | Toàn bộ script khởi tạo CSDL `QuanLyThuVien` (7 bảng + dữ liệu mẫu test nghiệp vụ) |
-| Chung | `README.md`, `images/` *(ở thư mục gốc)* | Tài liệu hướng dẫn dự án và bộ ảnh minh họa các màn hình chức năng |
+| GUI | `GUI/frmMuonTraSach.cs`, `GUI/frmMuonTraSach.Designer.cs`, `GUI/frmMuonTraSach.resx` | Giao diện 3 Tab (`TabControl`): Quản lý Độc giả, Lập Phiếu Mượn (giỏ sách + lịch sử phiếu) và Quản lý Trả Sách (tính ngày mượn + cảnh báo quá hạn) |
+| CSDL | `Database/QuanLyThuVienDB.sql` *(ở thư mục gốc)* | Toàn bộ script khởi tạo CSDL `QuanLyThuVien` (9 bảng + 3 Trigger đồng bộ + dữ liệu mẫu kiểm thử) |
+| Chung | `README.md` *(ở thư mục gốc)* | Tài liệu hướng dẫn dự án |
 
 ### Nguyễn Văn An
 
-*(Đang cập nhật trên nhánh riêng.)*
-
+| Lớp | File | Nội dung |
+|---|---|---|
+| DTO | `DTO/NhanVienDTO.cs`, `DTO/ViPhamDTO.cs`, `DTO/ThongKeDTO.cs` | Chứa các đối tượng truyền dữ liệu hồ sơ nhân viên, biên bản vi phạm/tiền phạt và chỉ số báo cáo thống kê |
+| DAL | `DAL/NhanVienDAL.cs`, `DAL/ViPhamDAL.cs`, `DAL/ThongKeDAL.cs` | Truy vấn CRUD bảng `NhanVien`, `ViPham`; tính toán số ngày quá hạn và truy vấn tổng hợp (`JOIN` / `SUM` / `GROUP BY`) phục vụ thống kê |
+| BUS | `BUS/NhanVienBUS.cs`, `BUS/ViPhamBUS.cs`, `BUS/ThongKeBUS.cs` | Kiểm tra dữ liệu đầu vào, áp dụng định mức tính tiền phạt quá hạn và điều phối nghiệp vụ lên tầng giao diện |
+| GUI | `GUI/frmQuanLyNhanVien.cs`, `GUI/frmXuLyViPham.cs`, `GUI/frmBaoCaoThongKe.cs` *(kèm `.Designer.cs`, `.resx`)* | Giao diện Màn hình 7 (Quản lý Nhân viên), Màn hình 8 (Xử lý Vi phạm & Thu phạt) và Màn hình 9 (Báo cáo Thống kê tổng hợp) |
 ## 5. Cấu trúc thư mục dự án
 
 ```text
@@ -123,13 +127,20 @@ Mỗi thành viên phát triển trên một nhánh Git riêng (feature/...), vi
 
 ## 7. Tài khoản demo & Dữ liệu mẫu
 
+### Bảng tóm tắt thông tin kiểm thử nhanh
+
 | Loại dữ liệu | Thông tin mẫu trong CSDL | Ghi chú kiểm thử |
 |---|---|---|
-| Tài khoản đăng nhập | `admin` / `123456` | Quyền Quản trị viên (`NV01`) |
+| Tài khoản Quản trị viên | `admin` / `123456` | Quyền Quản trị viên (`NV01` — Trần Đình Duy) |
+| Tài khoản Thủ thư | `thuthu01` / `123456` | Quyền Thủ thư (`NV02` — Nguyễn Văn An, đồng bộ tự động qua Trigger) |
+| Thể loại & NXB mẫu | `TL01` (Lập trình .NET), `TL02` (Cơ sở dữ liệu), `NXB01` (NXB Giáo Dục) | Dữ liệu danh mục gốc nạp lên ComboBox ở Màn hình 3 |
+| Đầu sách mẫu | `S01` (Lập trình C# WinForms — SL: 15), `S02` (Tối ưu hóa CSDL SQL Server — SL: 10) | Dùng để kiểm thử trừ/cộng tồn kho khi mượn – trả |
 | Độc giả thẻ còn hạn | `DG01` — Nguyễn Hữu Trường | Thẻ hạn đến `2027-01-01` (Mượn sách hợp lệ) |
 | Độc giả thẻ hết hạn | `DG02` — Lê Thị Thu Hà | Thẻ hết hạn `2026-01-01` (Dùng để test chặn lập phiếu & Rollback) |
 | Phiếu mượn mẫu | `PM01` (đúng hạn), `PM02` (quá hạn) | Dùng để test chức năng trả sách, cộng kho và cảnh báo quá hạn |
+| Biên bản vi phạm mẫu | `VP01` (Quá hạn — Chưa thanh toán), `VP02` (Hư hỏng — Đã thanh toán) | Dùng để test thu phạt ở Màn hình 8 và tổng hợp tiền phạt ở Màn hình 9 |
 
-## 8. Hình ảnh các chức năng chính
+
+
 
 

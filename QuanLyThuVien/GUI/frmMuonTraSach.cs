@@ -18,8 +18,6 @@ namespace QuanLyThuVien.GUI
         {
             InitializeComponent();
             this.Load += FrmMuonTraSach_Load;
-
-            // Gắn sự kiện CellClick (bấm vào bất kỳ ô nào trên dòng cũng nhận dữ liệu)
             dgvDocGia.CellClick += DgvDocGia_CellClick;
             dgvPhieuDangMuon.CellClick += DgvPhieuDangMuon_CellClick;
         }
@@ -38,6 +36,22 @@ namespace QuanLyThuVien.GUI
             cboTinhTrangTra.SelectedIndex = 0;
 
             LoadAllData();
+            dgvGioSach.ReadOnly = false;
+            dgvGioSach.Columns["MaSach"].ReadOnly = true;
+            dgvGioSach.Columns["TenSach"].ReadOnly = true;
+            dgvGioSach.Columns["SoLuongMuon"].ReadOnly = false;
+            
+            dgvGioSach.CellValidating += (s, ev) =>
+            {
+                if (dgvGioSach.Columns[ev.ColumnIndex].Name == "SoLuongMuon")
+                {
+                    if (!int.TryParse(ev.FormattedValue?.ToString(), out int slMoi) || slMoi <= 0)
+                    {
+                        MessageBox.Show("Số lượng mượn phải là số nguyên lớn hơn 0!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        ev.Cancel = true;
+                    }
+                }
+            };
         }
 
         private void LoadAllData()
@@ -322,7 +336,6 @@ namespace QuanLyThuVien.GUI
 
         private void btnChuyenManCuoi_Click(object sender, EventArgs e)
         {
-            // Khi Thành viên 3 merge code Màn 7-8-9 vào main, mở comment 4 dòng dưới và thay đúng tên Form của bạn ấy:
             frmQuanLyNhanVien f = new frmQuanLyNhanVien();
             this.Hide();
             f.ShowDialog();
