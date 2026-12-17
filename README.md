@@ -18,6 +18,8 @@ Báo cáo kết thúc môn **Lập trình .NET** — Ứng dụng desktop C# Win
 | Truy cập dữ liệu | ADO.NET, câu lệnh SQL có tham số (`MySqlParameter`), `MySqlTransaction` |
 | IDE | Visual Studio 2019 / 2022 |
 
+- **Báo cáo chi tiết (PDF):** [Xem báo cáo dự án](BaoCao_QuanLyThuVien_EPU.pdf)
+
 ## 2. Thành viên nhóm
 
 - **Trường:** Đại học Điện lực (EPU) — Khoa Công nghệ thông tin
