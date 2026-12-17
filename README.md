@@ -19,6 +19,7 @@ Báo cáo kết thúc môn **Lập trình .NET** — Ứng dụng desktop C# Win
 | IDE | Visual Studio 2019 / 2022 |
 
 - **Báo cáo chi tiết (PDF):** [Xem báo cáo dự án](BaoCao_QuanLyThuVien_EPU.pdf)
+- **Slide thuyết trình (PDF):** [Xem slide báo cáo](slide_bao_cao.pdf)
 
 ## 2. Thành viên nhóm
 
